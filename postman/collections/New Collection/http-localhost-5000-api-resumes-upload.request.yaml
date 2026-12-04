@@ -1,0 +1,18 @@
+$kind: http-request
+name: http://localhost:5000/api/resumes/upload
+description: ""
+url: http://localhost:5000/api/resumes/upload
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: Resume
+      src: []
+      description: ""
+      disabled: false
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ykd}}"
+order: 1000
