@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const mammoth = require("mammoth");
-const { PDFParse } = require("pdf-parse");
+const pdf = require("pdf-parse");
 
 // EXTRACT TEXT FROM PDF AND DOCX
 const extractText = async (filePath, fileType) => {
@@ -21,18 +21,9 @@ const extractText = async (filePath, fileType) => {
         if (extension === "pdf") {
             const fileBuffer = await fs.promises.readFile(filePath);
 
-            const parser = new PDFParse({
-                data: fileBuffer
-            });
+            const result = await pdf(fileBuffer);
 
-            try {
-                const result = await parser.getText();
-
-                extractedText = result.text || "";
-
-            } finally {
-                await parser.destroy();
-            }
+            extractedText = result.text || "";
         }
 
         // DOCX EXTRACTION
