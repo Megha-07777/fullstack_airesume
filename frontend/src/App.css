@@ -977,3 +977,194 @@ a {
     flex-wrap: wrap;
   }
 }
+/* =========================================
+   RESUMEAI GLOBAL DARK MODE
+========================================= */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background: #111827;
+  color: #f3f4f6;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* NAVBAR */
+
+html[data-theme="dark"] .navbar {
+  background: #1f2937;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.25);
+}
+
+html[data-theme="dark"] .nav-links a,
+html[data-theme="dark"] .login-btn {
+  color: #d1d5db;
+}
+
+/* HERO */
+
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .about-section {
+  background: linear-gradient(120deg, #111827, #1e1b3a);
+}
+
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .about-content h2 {
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .hero-content p,
+html[data-theme="dark"] .about-content > p {
+  color: #c4b5fd;
+}
+
+html[data-theme="dark"] .hero-tag,
+html[data-theme="dark"] .section-tag {
+  background: #31245a;
+  color: #c4b5fd;
+}
+
+html[data-theme="dark"] .secondary-btn {
+  border-color: #514477;
+  color: #c4b5fd;
+}
+
+html[data-theme="dark"] .secondary-btn:hover {
+  background: #31245a;
+}
+
+/* RESUME PREVIEW */
+
+html[data-theme="dark"] .resume-card,
+html[data-theme="dark"] .about-card {
+  background: #1f2937;
+  border: 1px solid #374151;
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .resume-card h2,
+html[data-theme="dark"] .resume-card h3,
+html[data-theme="dark"] .about-card h3 {
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .score {
+  border-color: #43356b;
+  border-top-color: #a78bfa;
+  border-right-color: #a78bfa;
+  color: #c4b5fd;
+}
+
+/* FEATURES */
+
+html[data-theme="dark"] .features-section,
+html[data-theme="dark"] .stats-section {
+  background: #111827;
+}
+
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .stats-heading h2 {
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .section-heading p,
+html[data-theme="dark"] .stats-note {
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .feature-card,
+html[data-theme="dark"] .stat-card {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+html[data-theme="dark"] .feature-card h3 {
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .feature-card p,
+html[data-theme="dark"] .stat-card p {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .about-point {
+  color: #e5e7eb;
+}
+
+/* LOGIN AND REGISTER */
+
+html[data-theme="dark"] .auth-page {
+  background: linear-gradient(120deg, #111827, #1e1b3a);
+}
+
+html[data-theme="dark"] .auth-container {
+  background: #1f2937;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+}
+
+html[data-theme="dark"] .auth-form-container h2 {
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .auth-subtitle,
+html[data-theme="dark"] .auth-register,
+html[data-theme="dark"] .remember-option {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .form-group label {
+  color: #e5e7eb;
+}
+
+html[data-theme="dark"] .input-box {
+  background: #111827;
+  border-color: #4b5563;
+}
+
+html[data-theme="dark"] .input-box input {
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .input-box input::placeholder {
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] .auth-divider::before,
+html[data-theme="dark"] .auth-divider::after {
+  background: #374151;
+}
+
+/* FOOTER */
+
+html[data-theme="dark"] .footer {
+  background: #090e1a;
+}
+
+/* COMMON TEXT AND INPUTS */
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] ::placeholder {
+  color: #9ca3af;
+}
+
+/* SMOOTH TRANSITION */
+
+html[data-theme="dark"] .navbar,
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .features-section,
+html[data-theme="dark"] .stats-section,
+html[data-theme="dark"] .about-section,
+html[data-theme="dark"] .auth-page,
+html[data-theme="dark"] .feature-card,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .about-card,
+html[data-theme="dark"] .resume-card {
+  transition: background 0.3s ease, color 0.3s ease;
+}

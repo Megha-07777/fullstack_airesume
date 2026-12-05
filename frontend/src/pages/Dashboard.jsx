@@ -24,10 +24,17 @@ import {
 function Dashboard() {
   const navigate = useNavigate();
 
-  const user =
-    JSON.parse(localStorage.getItem("user")) ||
-    JSON.parse(sessionStorage.getItem("user")) ||
-    {};
+  const storedUser =
+    localStorage.getItem("user") ||
+    sessionStorage.getItem("user");
+
+  let user = {};
+
+  try {
+    user = storedUser ? JSON.parse(storedUser) : {};
+  } catch {
+    user = {};
+  }
 
   const token =
     localStorage.getItem("token") ||
@@ -186,7 +193,8 @@ function Dashboard() {
   const latestResume = resumes.length > 0 ? resumes[0] : null;
   const analysis = latestResume?.analysis;
 
-  const atsScore = analysis?.analysisScore ?? latestResume?.analysisScore ?? 0;
+  const atsScore =
+    analysis?.analysisScore ?? latestResume?.analysisScore ?? 0;
 
   const scoreColor =
     atsScore >= 80 ? "#16a36a" :
@@ -328,10 +336,8 @@ function Dashboard() {
 
       y += 3;
 
-      // SKILLS
+      // SKILLS AND SECTIONS
       addList("Identified Skills", analysis.skills);
-
-      // SECTIONS
       addList("Sections Found", analysis.foundSections);
       addList("Missing Sections", analysis.missingSections);
 
@@ -339,10 +345,8 @@ function Dashboard() {
       addList("Keywords Found", analysis.foundKeywords);
       addList("Keywords to Consider", analysis.missingKeywords);
 
-      // STRENGTHS
+      // STRENGTHS AND SUGGESTIONS
       addList("Resume Strengths", analysis.strengths);
-
-      // SUGGESTIONS
       addList("Improvement Suggestions", analysis.suggestions);
 
       // DISCLAIMER
@@ -374,7 +378,6 @@ function Dashboard() {
       doc.save("ResumeAI_Analysis_Report.pdf");
 
       setMessage("Your PDF analysis report has been downloaded!");
-
       setError("");
 
     } catch (err) {
@@ -387,7 +390,6 @@ function Dashboard() {
     <div style={styles.container}>
 
       {/* SIDEBAR */}
-
       <aside style={styles.sidebar}>
 
         <div style={styles.logo}>
@@ -412,10 +414,11 @@ function Dashboard() {
           AI Analysis
         </a>
 
-        <div style={styles.menuItem}>
+        {/* SETTINGS NAVIGATION */}
+        <Link to="/settings" style={styles.menuLink}>
           <Settings size={19} />
           Settings
-        </div>
+        </Link>
 
         <button onClick={handleLogout} style={styles.logoutButton}>
           <LogOut size={19} />
@@ -425,11 +428,9 @@ function Dashboard() {
       </aside>
 
       {/* MAIN CONTENT */}
-
       <main style={styles.main}>
 
         {/* HEADER */}
-
         <header style={styles.header}>
 
           <div>
@@ -459,7 +460,6 @@ function Dashboard() {
         </header>
 
         {/* WELCOME SECTION */}
-
         <section style={styles.welcomeCard}>
 
           <div>
@@ -485,7 +485,6 @@ function Dashboard() {
         </section>
 
         {/* FEATURE CARDS */}
-
         <section style={styles.cards}>
 
           <div style={styles.card}>
@@ -527,25 +526,25 @@ function Dashboard() {
           <div style={styles.card}>
 
             <div style={styles.iconBox}>
-              <FileText size={25} />
+              <Sparkles size={25} />
             </div>
 
-            <h3>Resume Generator</h3>
+            <h3>AI Resume Generator</h3>
 
             <p>
-              Create a professional resume with guided assistance.
+              Create a polished, professional and ATS-friendly resume
+              with the help of AI.
             </p>
 
-            <span style={styles.comingSoon}>
-              Coming Soon
-            </span>
+            <Link to="/ai-resume-generator" style={styles.actionButton}>
+              Generate with AI
+            </Link>
 
           </div>
 
         </section>
 
         {/* UPLOAD SECTION */}
-
         <section style={styles.uploadSection}>
 
           <h2>Upload Your Resume</h2>
@@ -579,7 +578,6 @@ function Dashboard() {
           </div>
 
           {selectedFile && (
-
             <button
               type="button"
               style={{
@@ -591,7 +589,6 @@ function Dashboard() {
             >
               {uploading ? "Uploading..." : "Upload & Analyze Resume"}
             </button>
-
           )}
 
           {message && (
@@ -608,8 +605,7 @@ function Dashboard() {
 
         </section>
 
-        {/* DETAILED ANALYSIS REPORT */}
-
+        {/* ANALYSIS REPORT */}
         <section id="analysis" style={styles.analysisSection}>
 
           <div style={styles.analysisHeader}>
@@ -678,7 +674,6 @@ function Dashboard() {
             <>
 
               {/* ATS SCORE */}
-
               <div style={styles.scoreContainer}>
 
                 <div style={styles.scoreLeft}>
@@ -709,11 +704,11 @@ function Dashboard() {
 
                 <div style={styles.scoreRight}>
 
-                  <div style={styles.progressCircle}>
-                    <div style={{
-                      ...styles.progressInner,
-                      borderColor: scoreColor
-                    }}>
+                  <div style={{
+                    ...styles.progressCircle,
+                    background: `conic-gradient(${scoreColor} ${Math.min(Math.max(atsScore, 0), 100) * 3.6}deg, #eee8ff 0deg)`
+                  }}>
+                    <div style={styles.progressInner}>
                       <strong>{atsScore}%</strong>
                       <span>ATS Score</span>
                     </div>
@@ -724,7 +719,6 @@ function Dashboard() {
               </div>
 
               {/* ANALYSIS STATISTICS */}
-
               <div style={styles.analysisStats}>
 
                 <div style={styles.analysisStatCard}>
@@ -754,7 +748,6 @@ function Dashboard() {
               </div>
 
               {/* SKILLS */}
-
               <div style={styles.reportCard}>
 
                 <div style={styles.reportCardHeading}>
@@ -783,7 +776,6 @@ function Dashboard() {
               </div>
 
               {/* RESUME SECTIONS */}
-
               <div style={styles.twoColumn}>
 
                 <div style={styles.reportCard}>
@@ -817,7 +809,6 @@ function Dashboard() {
               </div>
 
               {/* KEYWORDS */}
-
               <div style={styles.twoColumn}>
 
                 <div style={styles.reportCard}>
@@ -851,7 +842,6 @@ function Dashboard() {
               </div>
 
               {/* STRENGTHS */}
-
               <div style={styles.reportCard}>
 
                 <div style={styles.reportCardHeading}>
@@ -867,7 +857,6 @@ function Dashboard() {
               </div>
 
               {/* SUGGESTIONS */}
-
               <div style={styles.suggestionsCard}>
 
                 <div style={styles.reportCardHeading}>
@@ -895,7 +884,6 @@ function Dashboard() {
         </section>
 
         {/* RECENT RESUMES */}
-
         <section style={styles.resumeSection}>
 
           <div style={styles.resumeHeader}>
@@ -974,15 +962,14 @@ function Dashboard() {
         </section>
 
         {/* BOTTOM SECTION */}
-
         <section style={styles.bottomCard}>
 
           <div>
             <h2>Let's Build Your Professional Resume</h2>
 
             <p>
-              Resume analysis is now available. Resume Generator
-              features will be developed next.
+              Analyze your existing resume or create a polished,
+              ATS-friendly resume using AI.
             </p>
           </div>
 
@@ -1002,7 +989,6 @@ function Dashboard() {
 
 
 // DASHBOARD STYLES
-
 const styles = {
 
   container: {
@@ -1195,17 +1181,6 @@ const styles = {
     fontSize: "14px"
   },
 
-  comingSoon: {
-    display: "inline-block",
-    marginTop: "18px",
-    padding: "7px 12px",
-    background: "#f0ebff",
-    color: "#6941d5",
-    borderRadius: "20px",
-    fontSize: "12px",
-    fontWeight: "600"
-  },
-
   uploadSection: {
     background: "white",
     padding: "30px",
@@ -1385,7 +1360,6 @@ const styles = {
     width: "155px",
     height: "155px",
     borderRadius: "50%",
-    background: "conic-gradient(#6941d5 0deg, #eee8ff 0deg)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center"

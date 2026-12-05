@@ -11,3 +11,11 @@ export const loginUser = async (userData) => {
     const response = await API.post("/auth/login", userData);
     return response.data;
 };
+
+// GOOGLE LOGIN
+export const googleLoginUser = async (credential) => {
+    const response = await API.post("/auth/google", {
+        credential
+    });
+    return response.data;
+};

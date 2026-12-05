@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { GoogleLogin } from "@react-oauth/google";
 
 import {
   BrainCircuit,
@@ -10,10 +11,12 @@ import {
   ArrowRight
 } from "lucide-react";
 
-import { loginUser } from "../services/authService";
+import {
+  loginUser,
+  googleLoginUser
+} from "../services/authService";
 
 function Login() {
-
   const navigate = useNavigate();
 
   const [showPassword, setShowPassword] = useState(false);
@@ -28,6 +31,20 @@ function Login() {
   const [messageType, setMessageType] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // STORE LOGIN DETAILS
+  const saveLoginDetails = (response) => {
+    const storage = rememberMe ? localStorage : sessionStorage;
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
+
+    storage.setItem("token", response.token);
+    storage.setItem("user", JSON.stringify(response.user));
+  };
+
   // HANDLE INPUT CHANGES
   const handleChange = (e) => {
     setFormData({
@@ -36,7 +53,7 @@ function Login() {
     });
   };
 
-  // HANDLE LOGIN
+  // NORMAL EMAIL LOGIN
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -48,31 +65,19 @@ function Login() {
 
       const response = await loginUser(formData);
 
-      // Store authentication details
-      const storage = rememberMe ? localStorage : sessionStorage;
-
-      // Clear previous login details
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-
-      sessionStorage.removeItem("token");
-      sessionStorage.removeItem("user");
-
-      storage.setItem("token", response.token);
-      storage.setItem("user", JSON.stringify(response.user));
+      saveLoginDetails(response);
 
       setMessage(response.message);
       setMessageType("success");
 
-      // Redirect to Dashboard
       setTimeout(() => {
         navigate("/dashboard");
       }, 1200);
 
     } catch (error) {
-
       setMessage(
-        error.response?.data?.message || "Login failed! Please try again."
+        error.response?.data?.message ||
+        "Login failed! Please try again."
       );
 
       setMessageType("error");
@@ -80,6 +85,51 @@ function Login() {
     } finally {
       setLoading(false);
     }
+  };
+
+  // GOOGLE LOGIN SUCCESS
+  const handleGoogleSuccess = async (credentialResponse) => {
+    setMessage("");
+    setMessageType("");
+
+    try {
+      if (!credentialResponse.credential) {
+        throw new Error("Google credential was not received.");
+      }
+
+      setLoading(true);
+
+      const response = await googleLoginUser(
+        credentialResponse.credential
+      );
+
+      saveLoginDetails(response);
+
+      setMessage(response.message || "Google login successful!");
+      setMessageType("success");
+
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 1200);
+
+    } catch (error) {
+      setMessage(
+        error.response?.data?.message ||
+        error.message ||
+        "Google login failed. Please try again."
+      );
+
+      setMessageType("error");
+
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // GOOGLE LOGIN FAILURE
+  const handleGoogleError = () => {
+    setMessage("Google login was unsuccessful. Please try again.");
+    setMessageType("error");
   };
 
   return (
@@ -112,7 +162,6 @@ function Login() {
 
         </div>
 
-
         {/* RIGHT SIDE */}
 
         <div className="auth-right">
@@ -127,6 +176,7 @@ function Login() {
               Enter your details to continue.
             </p>
 
+            {/* EMAIL AND PASSWORD LOGIN */}
 
             <form onSubmit={handleSubmit}>
 
@@ -150,7 +200,6 @@ function Login() {
                 </div>
 
               </div>
-
 
               {/* PASSWORD */}
 
@@ -186,7 +235,6 @@ function Login() {
 
               </div>
 
-
               {/* REMEMBER AND FORGOT */}
 
               <div className="form-options">
@@ -206,7 +254,6 @@ function Login() {
 
               </div>
 
-
               {/* SUCCESS / ERROR MESSAGE */}
 
               {message && (
@@ -221,7 +268,6 @@ function Login() {
                 </p>
               )}
 
-
               {/* LOGIN BUTTON */}
 
               <button
@@ -230,16 +276,41 @@ function Login() {
                 disabled={loading}
               >
                 {loading ? "Logging In..." : "Login"}
+
                 {!loading && <ArrowRight size={19} />}
               </button>
 
             </form>
 
+            {/* DIVIDER */}
 
             <div className="auth-divider">
               <span>OR</span>
             </div>
 
+            {/* GOOGLE LOGIN */}
+
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                margin: "20px 0",
+                width: "100%"
+              }}
+            >
+              <GoogleLogin
+                onSuccess={handleGoogleSuccess}
+                onError={handleGoogleError}
+                text="continue_with"
+                shape="rectangular"
+                theme="outline"
+                size="large"
+                width="300"
+                useOneTap={false}
+              />
+            </div>
+
+            {/* REGISTER */}
 
             <p className="auth-register">
               Don't have an account?

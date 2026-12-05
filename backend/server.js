@@ -1,3 +1,4 @@
+
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
@@ -13,9 +14,6 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
-
-// Connect MongoDB
-connectDB();
 
 // Authentication Routes
 app.use("/api/auth", authRoutes);
@@ -34,9 +32,28 @@ app.get("/", (req, res) => {
     res.send("ResumeAI Backend Server is Running!");
 });
 
-// Server
-const PORT = process.env.PORT || 5000;
+// Start server only after MongoDB connects
+const startServer = async () => {
+    try {
+        await connectDB();
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+        console.log("Database Name:", require("mongoose").connection.name);
+
+        const User = require("./models/User");
+        const userCount = await User.countDocuments();
+
+        console.log("Total Registered Users:", userCount);
+
+        const PORT = process.env.PORT || 5000;
+
+        app.listen(PORT, () => {
+            console.log(`ResumeAI Server running on port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.error("Server Startup Failed:", error.message);
+        process.exit(1);
+    }
+};
+
+startServer();
